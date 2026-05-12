@@ -12,19 +12,16 @@ void pq_init(struct Pq_Node* head)
     head->next = head;
 }
 
+void pq_init_node(struct Pq_Node* head, struct Pq_Node* node)
+{
+    node->next = head;
+}
+
 void pq_push(struct Pq_Node* head, struct Pq_Node* node, bool (*compare_fn)(struct Pq_Node*, struct Pq_Node*))
 {
     if(head == head->next)
     {
         head->next = node;
-        return;
-    }
-
-    if(compare_fn(head, node))
-    {
-        struct Pq_Node* tmp = head;
-        head = node;
-        head->next = tmp;
         return;
     }
 
